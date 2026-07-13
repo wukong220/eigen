@@ -26,7 +26,9 @@ namespace Eigen {
  * solvers:
  *   - \c Circulant : a circulant matrix, diagonalized by the DFT;
  *   - \c Toeplitz  : a (possibly rectangular) Toeplitz matrix, multiplied in
- *     O(n log n) via circulant embedding.
+ *     O(n log n) via circulant embedding;
+ *   - \c DiagonalPlusLowRank : a diagonal matrix plus a rank-k correction, with
+ *     O(nk) products and O(nk^2) Woodbury solves, closed under inversion.
  *
  * The operator types derive from \c EigenBase and store only their generating
  * vectors together with a precomputed DFT symbol that every product reuses.
@@ -39,9 +41,10 @@ namespace Eigen {
  * preconditioners could read, so the iterative solvers must be instantiated
  * with \c IdentityPreconditioner.
  *
- * Both operator types are closed under transposition (\c transpose(),
- * \c conjugate(), \c adjoint() return operators of the same kind, reusing the
- * cached symbol), which in particular feeds the least-squares solvers \c LSMR
+ * All operator types are closed under transposition (\c transpose(),
+ * \c conjugate(), \c adjoint() return operators of the same kind, with the
+ * FFT-based operators reusing the cached symbol), which in particular feeds
+ * the least-squares solvers \c LSMR
  * and \c LeastSquaresConjugateGradient (again with \c IdentityPreconditioner).
  * \c Circulant additionally exposes its closed-form eigendecomposition and SVD
  * in the Fourier basis, a pseudo-inverse (minimum-norm least-squares) solve,
@@ -61,6 +64,7 @@ namespace Eigen {
 #include "src/StructuredMatrices/Circulant.h"
 #include "src/StructuredMatrices/Toeplitz.h"
 #include "src/StructuredMatrices/LookAheadLevinson.h"
+#include "src/StructuredMatrices/DiagonalPlusLowRank.h"
 // IWYU pragma: end_exports
 
 #include "../../Eigen/src/Core/util/ReenableStupidWarnings.h"
